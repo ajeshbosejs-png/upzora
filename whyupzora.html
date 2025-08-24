@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upzora – Your Career Launchpad</title>
+  <style>
+    :root {
+      --primary: #00CFFD;
+      --secondary: #FF3C3C;
+      --accent: #4A00E0;
+      --glass-bg: rgba(255, 255, 255, 0.10);
+      --border: rgba(0,0,0,0.2);
+      --shadow: rgba(0, 0, 0, 0.3);
+      --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #ffffff;
+      color: black;
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 120px 20px 100px;
+    }
+
+    header.hero h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientText 5s ease infinite;
+      margin-bottom: 24px;
+    }
+
+    header.hero p {
+      font-size: 1.25rem;
+      color: #333;
+      max-width: 650px;
+      margin: 0 auto 40px;
+      font-weight: 500;
+    }
+
+    .cta-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 16px 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 207, 253, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-btn:hover, .cta-btn:focus-visible {
+      transform: scale(1.07);
+      box-shadow: 0 10px 30px rgba(255, 60, 60, 0.7);
+      outline: none;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 56px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientText 6s ease infinite;
+    }
+
+    /* Wrapper for timeline + image */
+    .timeline-wrapper {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px dashed rgba(0,0,0,0.2);
+      padding-left: 48px;
+      position: relative;
+      flex: 1 1 60%;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Timeline neon step icons */
+    .step-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      background: black;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(0, 207, 253, 0.7);
+      animation: neonPulse 2.5s infinite alternate, rotateBounce 5s ease-in-out infinite;
+    }
+
+    .step-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+      filter: drop-shadow(0 0 8px rgba(0, 207, 253, 0.9)) drop-shadow(0 0 4px rgba(255, 60, 60, 0.7));
+    }
+
+    @keyframes neonPulse {
+      0% { box-shadow: 0 0 10px rgba(0, 207, 253, 0.6), 0 0 20px rgba(0, 207, 253, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(0, 207, 253, 0.9), 0 0 40px rgba(255, 60, 60, 0.7); }
+      100% { box-shadow: 0 0 20px rgba(0, 207, 253, 0.8), 0 0 35px rgba(255, 60, 60, 0.6); }
+    }
+
+    @keyframes rotateBounce {
+      0%   { transform: rotate(0deg) translateY(0); }
+      25%  { transform: rotate(10deg) translateY(-4px); }
+      50%  { transform: rotate(-10deg) translateY(-6px); }
+      75%  { transform: rotate(10deg) translateY(-4px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    .card {
+      background: black;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.2);
+      padding: 24px 30px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      color: white;
+    }
+
+    .card:hover, .card:focus-within {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 18px 42px rgba(0, 207, 253, 0.7);
+      outline: none;
+    }
+
+    .before { color: #ff5858; font-weight: 600; margin-bottom: 8px; }
+    .after { color: var(--primary); font-weight: 600; }
+
+    .timeline-images {
+      flex: 1 1 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+       margin-top: 300px;
+      gap: 50px;
+    }
+    
+    .timeline-images img {
+      max-width: 100%;
+      width: 500px;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Carousel */
+    .carousel { overflow: hidden; width: 100%; position: relative; margin-top: 40px; }
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      animation: scroll 10s linear infinite;
+      will-change: transform;
+    }
+
+    .carousel:hover .carousel-track { animation-play-state: paused; }
+
+    .work-step {
+      flex: 0 0 auto;
+      width: 240px;
+      background: black;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.2);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      color: white;
+    }
+
+    .work-step:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 32px var(--primary);
+    }
+
+    .work-step img {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .work-title { font-weight: 700; font-size: 1.1rem; color: white; }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes gradientText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tagline {
+      color: black;
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      animation: glow 2.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px rgba(0, 207, 253, 0.4); }
+      to { box-shadow: 0 0 28px rgba(255, 60, 60, 0.7); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) { .work-step { width: 200px; } }
+    @media (max-width: 768px) { 
+      .work-step { width: 160px; } 
+      .carousel-track { gap: 16px; } 
+      .timeline-wrapper { flex-direction: column; }
+    }
+    @media (max-width: 480px) { .work-step { width: 140px; } .work-title { font-size: 14px; } }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>🚀 Kickstart Your Career with Upzora</h1>
+    <p>Your path from beginner to pro, with guidance every step of the way.</p>
+    <button id="getStartedBtn" class="cta-btn">Get Started</button>
+  </header>
+
+  <main>
+    <!-- WHY CHOOSE UPZORA -->
+    <section aria-labelledby="why-choose-title">
+      <h2 id="why-choose-title">Why Choose Upzora?</h2>
+
+      <!-- ✅ Timeline + Image in wrapper -->
+      <div class="timeline-wrapper">
+
+        <!-- Timeline -->
+        <div class="timeline" role="list" aria-label="Reasons to choose Upzora">
+          <article class="step" role="listitem" tabindex="0">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19 2H9C7.895 2 7 2.895 7 4v16c0 1.105.895 2 2 2h10V2zM5 20h2V4H5c-1.105 0-2 .895-2 2v12c0 1.105.895 2 2 2z"/></svg>
+            </div>
+            <div class="card"><div class="before">❌ Before: Just reading theory with no practice</div>
+            <div class="after">✅ After: Hands-on practice with real-world projects</div></div>
+          </article>
+
+          <article class="step" role="listitem" tabindex="0">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zM5 10v4h14v-4H5z"/></svg>
+            </div>
+            <div class="card"><div class="before">❌ Before: Certificates that don’t impress recruiters</div>
+            <div class="after">✅ After: Industry-endorsed certificates that prove skills</div></div>
+          </article>
+
+          <article class="step" role="listitem" tabindex="0">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div class="card"><div class="before">❌ Before: No guidance, lost in career direction</div>
+            <div class="after">✅ After: 1:1 mentorship from industry experts</div></div>
+          </article>
+
+          <article class="step" role="listitem" tabindex="0">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 4h18v2H3V4zm0 4h18v12H3V8zm2 2v8h14v-8H5z"/></svg>
+            </div>
+            <div class="card"><div class="before">❌ Before: Projects with no showcase value</div>
+            <div class="after">✅ After: Portfolio-worthy projects on GitHub </div></div>
+          </article>
+
+          <article class="step" role="listitem" tabindex="0">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V20h7v-3h2v3h7v-3.5c0-2.33-4.67-3.5-7-3.5h-2z"/></svg>
+            </div>
+            <div class="card"><div class="before">❌ Before: Learning alone without support</div>
+            <div class="after">✅ After: Thriving in Upzora’s active career community </div></div>
+          </article>
+        </div>
+
+        <!-- Image -->
+        <div class="timeline-images">
+          <img src="tl2.jfif" alt="Why choose Upzora">
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">⚡ How It Works</h2>
+      <div class="carousel">
+        <div class="carousel-track">
+          <article class="work-step"><img src="career.jfif" alt=""><div class="work-title">1. Choose Career Path</div></article>
+          <article class="work-step"><img src="project.jfif" alt=""><div class="work-title">2. Real Time Projects</div></article>
+          <article class="work-step"><img src="mentor.jfif" alt=""><div class="work-title">3. 1:1 Mentorship</div></article>
+          <article class="work-step"><img src="portfolio.jfif" alt=""><div class="work-title">4. Build Portfolio</div></article>
+          <article class="work-step"><img src="workopp.jfif" alt=""><div class="work-title">5. Job Opportunities</div></article>
+          <article class="work-step"><img src="placement.jfif" alt=""><div class="work-title">6. 100% Placement Support</div></article>
+
+          <!-- Duplicate for seamless scroll -->
+          <article class="work-step"><img src="career.jfif" alt=""><div class="work-title">1. Choose Career Path</div></article>
+          <article class="work-step"><img src="project.jfif" alt=""><div class="work-title">2. Real Time Projects</div></article>
+          <article class="work-step"><img src="mentor.jfif" alt=""><div class="work-title">3. 1:1 Mentorship</div></article>
+          <article class="work-step"><img src="portfolio.jfif" alt=""><div class="work-title">4. Build Portfolio</div></article>
+          <article class="work-step"><img src="workopp.jfif" alt=""><div class="work-title">5. Job Opportunities</div></article>
+          <article class="work-step"><img src="placement.jfif" alt=""><div class="work-title">6. 100% Placement Support</div></article>
+        </div>
+      </div>
+
+      <div class="tagline">
+        🚀 With Upzora, your career story changes — from confusion to confidence.
+      </div>
+    </section>
+  </main>
+
+ <script>
+    document.getElementById('getStartedBtn').addEventListener('click', () => {
+      window.location.href = 'cc.html';
+    });
+
+    // Reveal timeline steps on scroll
+    const steps = document.querySelectorAll('.step');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    steps.forEach(step => observer.observe(step));
+
+    // Touch swipe carousel
+    const track = document.querySelector('.carousel-track');
+    track.addEventListener('touchstart', e => {
+      track.style.animationPlayState = 'paused';
+    });
+    track.addEventListener('touchend', e => {
+      track.style.animationPlayState = 'running';
+    });
+  </script>
+</body>
+</html>
+

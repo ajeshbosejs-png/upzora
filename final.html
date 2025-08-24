@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upzora - EduTech Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; }
+  body { line-height:1.6; color:#333; transition: background 0.3s,color 0.3s; }
+  a { text-decoration:none; color:inherit; }
+  img,video { max-width:100%; display:block; }
+
+  body.dark { background:#121212; color:#eee; }
+  body.dark header, body.dark footer { background:#1f1f1f; }
+  body.dark .service-card, body.dark .course-card { background:#1e1e1e; border-color:#2a2a2a; }
+
+  header { position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:linear-gradient(white); color:violet; }
+  header .logo { display:flex; align-items:center; gap:10px; }
+  header .logo img { height:50px; border-radius:8px; }
+  header nav ul { display:flex; list-style:none; gap:2rem; }
+  header nav ul li { cursor:pointer; transition:0.3s; }
+  header nav ul li:hover, header nav ul li.active { color:#2575fc; font-weight:bold; }
+  .menu-btn { padding:0.5rem 1rem; border:none; border-radius:30px; background:#2575fc; color:#fff; cursor:pointer; transition:0.3s; font-weight:bold; }
+  .menu-btn:hover { background:#6a11cb; }
+  .dark-toggle { cursor:pointer; padding:0.5rem 1rem; background:#ffd700; color:#333; border-radius:30px; font-weight:bold; transition:0.3s; }
+  .dark-toggle:hover { background:#ffb800; }
+
+  /* Hero Section */
+  .hero { display:flex; align-items:center; justify-content:space-between; padding:4rem 2rem; gap:2rem; min-height:90vh; background:linear-gradient(90deg,#6a11cb,#2575fc); color:black; flex-wrap:wrap; }
+  .hero-content { flex:1; min-width:280px; max-width:50%; }
+  .hero-content h1 { font-size:2.8rem; margin-bottom:1rem; line-height:1.3; }
+  .hero-content p { font-size:1.2rem; margin-bottom:2rem; }
+  .hero-content button { padding:0.8rem 2rem; font-size:1rem; border:none; border-radius:30px; background:#ffd700; color:#333; cursor:pointer; transition:0.3s; font-weight:bold; }
+  .hero-content button:hover { background:#ffb800; transform:scale(1.05); }
+
+  /* Thinking Girl Animation */
+  .hero-video { flex:1; max-width:45%; display:flex; justify-content:center; }
+  .hero-video .container { position: relative; text-align: center; }
+  .hero-video .girl { width: 150px; border-radius: 12px; z-index: 2; position: relative; }
+  .hero-video .thought { position: absolute; background: #fff; padding: 10px 20px; border-radius: 30px; box-shadow: 0px 4px 12px rgba(0,0,0,0.2); opacity: 0; font-weight: bold; animation: fadeInOut 12s infinite; }
+
+  .hero-video .thought:nth-child(2) { top: -80px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+  .hero-video .thought:nth-child(3) { top: 80%; left: 120%; transform: translateY(-50%); animation-delay: 2s; }
+  .hero-video .thought:nth-child(4) { bottom: -80px; left: 50%; transform: translateX(-50%); animation-delay: 4s; }
+  .hero-video .thought:nth-child(5) { top: 50%; right: 120%; transform: translateY(-50%); animation-delay: 6s; }
+  .hero-video .thought:nth-child(6) { top: -100px; right: -50px; animation-delay: 8s; }
+  .hero-video .thought:nth-child(7) { bottom: -100px; left: -50px; animation-delay: 10s; }
+  .hero-video .thought:nth-child(8) { top: 20%; left: -120px; animation-delay: 12s; }
+  .hero-video .thought:nth-child(9) { bottom: 70%; right: -230px; animation-delay: 14s; }
+
+  @keyframes fadeInOut { 0%, 16.66% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+
+  section { padding:5rem 2rem; }
+  h2 { text-align:center; margin-bottom:2rem; font-size:2.2rem; color:#2575fc; }
+
+  .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; }
+  .service-card { background:#f5f5f5; padding:2rem; border-radius:15px; text-align:center; transition:0.5s; cursor:pointer; }
+  .service-card:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.1); }
+  .service-card h3 { margin-bottom:1rem; color:#6a11cb; }
+
+/* Dropdown Menu */
+nav ul li.dropdown {
+  position: relative;
+}
+
+nav ul li .dropdown-menu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: #fff;
+  padding: 0.5rem 0;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  display: none;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+ nav ul li .dropdown-menu li {
+      padding: 10px 20px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    nav ul li .dropdown-menu li:hover {
+      background: #f4f4f4;
+      color: #2575fc;
+      font-weight: bold;
+    }
+
+    /* Show dropdown on hover */
+    nav ul li.dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+  /* Submenu */
+/* Dropdown */
+nav ul li.dropdown {
+  position: relative;
+}
+
+/* Dropdown Menu */
+nav ul li.dropdown > .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  min-width: 200px;
+  background:  rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 0.5rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 1000;
+}
+
+/* Show dropdown menu */
+nav ul li.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+/* Dropdown Submenu */
+nav ul li.dropdown-sub {
+  position: relative;
+}
+
+/* Submenu */
+nav ul li.dropdown-sub > .submenu {
+  position: absolute;
+  top: 0;
+  left: 100%; /* position to the right of parent */
+  display: none;
+  min-width: 150px;
+  background:  rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 0.5rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 1000;
+  font-size: 14px;
+}
+
+/* Show submenu on hover */
+nav ul li.dropdown-sub:hover > .submenu {
+  display: block;
+}
+
+/* Dropdown items */
+nav ul li.dropdown-menu li,
+nav ul li .submenu li {
+  padding: 10px 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s;
+}
+
+nav ul li.dropdown-menu li:hover,
+nav ul li .submenu li:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #2575fc;
+  font-weight: bold;
+  font-size: 2.55rem;
+}
+
+/* Show submenu on hover */
+nav ul li.dropdown-sub:hover .submenu {
+  display: block;
+}
+
+
+
+  /* Courses */
+  .course-wrap { max-width:1100px; margin:0 auto; }
+  .course-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+  .course-search { flex:1; min-width:220px; }
+  .course-search input { width:100%; padding:0.8rem 1rem; border:1px solid #ccc; border-radius:10px; outline:none; }
+  .course-count { font-weight:bold; color:#6a11cb; }
+
+  .course-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+  .course-card { background:#f7f7f9; border:1px solid #eee; border-radius:14px; padding:1rem 1.2rem; transition:transform .2s, box-shadow .2s; }
+  .course-card:hover { transform:translateY(-4px); box-shadow:0 8px 18px rgba(0,0,0,.08); }
+  .course-title { font-weight:700; margin-bottom:.25rem; }
+  .badge { display:inline-block; padding:.25rem .6rem; border-radius:999px; font-size:.75rem; background:#e8f0ff; color:#1b4dff; font-weight:600; }
+
+  .contact-form input, .contact-form textarea { padding:1rem; border:1px solid #ccc; border-radius:10px; outline:none; font-size:1rem; }
+  .contact-form input:focus, .contact-form textarea:focus { border-color:#2575fc; }
+
+  footer { background:#333; color:#fff; padding:2rem; }
+  footer .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; text-align:left; }
+  footer h4 { margin-bottom:1rem; color:#ffd700; }
+  footer ul { list-style:none; line-height:2; }
+  footer ul li a { color:#fff; transition:0.3s; }
+  footer ul li a:hover { color:#ffd700; }
+  footer .socials a { margin-right:10px; font-size:1.2rem; }
+
+  /* LOGIN POPUP */
+  .login-popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index:2000; justify-content:center; align-items:center; }
+  .login-popup.active { display:flex; }
+  .login-box { background:rgba(255,255,255,0.15); backdrop-filter:blur(15px); border-radius:20px; padding:2rem; width:350px; text-align:center; color:#fff; box-shadow:0 8px 32px rgba(0,0,0,0.2); animation: popUp 0.3s ease; position:relative; }
+  .login-box h2 { margin-bottom:1.5rem; color:#ffd700; }
+  .login-box input { width:100%; padding:0.8rem; margin:0.5rem 0; border:none; border-radius:10px; outline:none; }
+  .login-box button { width:100%; padding:1rem; border:none; border-radius:30px; background:#2575fc; color:#fff; cursor:pointer; font-weight:bold; margin-top:1rem; }
+  .close-btn { position:absolute; top:15px; right:20px; font-size:1.5rem; cursor:pointer; color:white; }
+  .toggle-link { margin-top:1rem; display:block; color:#ffd700; cursor:pointer; font-size:0.9rem; }
+
+  /* CONTACT POPUP */
+  .contact-popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index:2000; justify-content:center; align-items:center; }
+  .contact-popup.active { display:flex; }
+  .contact-box { background:rgba(255,255,255,0.15); backdrop-filter:blur(15px); border-radius:20px; padding:2rem; width:400px; text-align:center; color:#fff; box-shadow:0 8px 32px rgba(0,0,0,0.2); animation: popUp 0.3s ease; position:relative; }
+  .contact-box h2 { margin-bottom:1.5rem; color:#00ffcc; }
+  .contact-box input, .contact-box textarea { width:100%; padding:0.8rem; margin:0.5rem 0; border:none; border-radius:10px; outline:none; }
+  .contact-box textarea { resize:none; height:100px; }
+  .contact-box button { width:100%; padding:1rem; border:none; border-radius:30px; background:#2575fc; color:#fff; cursor:pointer; font-weight:bold; margin-top:1rem; }
+  .contact-box .close-btn { position:absolute; top:15px; right:20px; font-size:1.5rem; cursor:pointer; color:white; }
+
+  @keyframes popUp { from { transform:scale(0.8); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+  /* Responsive */
+  @media (max-width:900px){
+    .hero { flex-direction:column; text-align:center; }
+    .hero-content { max-width:100%; }
+    .hero-video { max-width:100%; }
+    header nav ul { flex-direction:column; gap:1rem; position:absolute; top:100%; right:0; background:#fff; padding:1rem; display:none; }
+    header nav.active ul { display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="upzora.png" alt="Upzora Logo">
+    <h2>Upzora</h2>
+  </div>
+
+<nav id="navbar">
+  <ul>
+    <li><a href="#hero">Home</a></li>
+
+    <!-- Dropdown for Programs -->
+    <li class="dropdown">
+      <a href="javascript:void(0)">Programs ▾</a>
+      <ul class="dropdown-menu">
+        <!-- Submenu: Cloud & DevOps -->
+        <li class="dropdown-sub">
+          ☁️ Cloud & DevOps ▸
+          <ul class="submenu">
+            <li>☁️ Amazon Web Services (AWS)</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Testing & Project Management -->
+        <li class="dropdown-sub">
+          🧪 Testing & Project Management ▸
+          <ul class="submenu">
+            <li>🧪 Selenium Automation Testing</li>
+            <li>🧪 JIRA</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Programming Languages -->
+        <li class="dropdown-sub">
+          👨‍💻 Programming Languages ▸
+          <ul class="submenu">
+            <li>👨‍💻 C</li>
+            <li>👨‍💻 C++</li>
+            <li>👨‍💻 Python</li>
+            <li>👨‍💻 Java</li>
+            <li>👨‍💻 R</li>
+            <li>👨‍💻 C#</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: CS Fundamentals -->
+        <li class="dropdown-sub">
+          📚 Computer Science Fundamentals ▸
+          <ul class="submenu">
+            <li>📚 Data Structures & Algorithms</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Business & Marketing -->
+        <li class="dropdown-sub">
+          📢 Business & Marketing ▸
+          <ul class="submenu">
+            <li>📢 Digital Marketing</li>
+            <li>📢 Sales & Marketing</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Productivity Tools -->
+        <li class="dropdown-sub">
+          📊 Productivity Tools ▸
+          <ul class="submenu">
+            <li>📊 Excel</li>
+            <li>📊 MS Office</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Databases -->
+        <li class="dropdown-sub">
+          🛢️ Databases & Data Management ▸
+          <ul class="submenu">
+            <li>🛢️ SQL</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Development -->
+        <li class="dropdown-sub">
+          🖥️ Development ▸
+          <ul class="submenu">
+            <li>🖥️ Web Development</li>
+            <li>🖥️ Full Stack Development</li>
+            <li>🖥️ MERN Stack Development</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Dropdown for Advanced Programs -->
+    <li class="dropdown">
+      <a href="javascript:void(0)">Advanced Programs ▾</a>
+       <ul class="dropdown-menu">
+        <!-- Submenu: Cloud & DevOps -->
+        <li class="dropdown-sub">
+          ☁️ Cloud & DevOps ▸
+          <ul class="submenu">
+            <li>☁️ Adavanced Amazon Web Services (AWS)</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Testing & Project Management -->
+        <li class="dropdown-sub">
+          🧪 Testing & Project Management ▸
+          <ul class="submenu">
+            <li>🧪 Adavanced Selenium Automation Testing</li>
+            <li>🧪 Adavanced JIRA</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Programming Languages -->
+        <li class="dropdown-sub">
+          👨‍💻 Programming Languages ▸
+          <ul class="submenu">
+            <li>👨‍💻 Adavanced C</li>
+            <li>👨‍💻 Adavanced C++</li>
+            <li>👨‍💻 Adavanced Python</li>
+            <li>👨‍💻 Adavanced Java</li>
+            <li>👨‍💻 Adavanced R</li>
+            <li>👨‍💻 Adavanced C#</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: CS Fundamentals -->
+        <li class="dropdown-sub">
+          📚 Computer Science Fundamentals ▸
+          <ul class="submenu">
+            <li>📚 Adavanced Data Structures & Algorithms</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Business & Marketing -->
+        <li class="dropdown-sub">
+          📢 Business & Marketing ▸
+          <ul class="submenu">
+            <li>📢 Adavanced Digital Marketing</li>
+            <li>📢 Adavanced Sales & Marketing</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Productivity Tools -->
+        <li class="dropdown-sub">
+          📊 Productivity Tools ▸
+          <ul class="submenu">
+            <li>📊 Adavanced Excel</li>
+            <li>📊 Adavanced MS Office</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Databases -->
+        <li class="dropdown-sub">
+          🛢️ Databases & Data Management ▸
+          <ul class="submenu">
+            <li>🛢️ Adavanced SQL</li>
+          </ul>
+        </li>
+
+        <!-- Submenu: Development -->
+        <li class="dropdown-sub">
+          🖥️ Development ▸
+          <ul class="submenu">
+            <li>🖥️ Adavanced Web Development</li>
+            <li>🖥️ Adavanced  Full Stack Development</li>
+            <li>🖥️ Adavanced  MERN Stack Development</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+      
+    <li><a href="#about">About Us</a></li>
+    <li><a href="javascript:void(0)" onclick="openContact()">Contact</a></li>
+    <li><button class="menu-btn" onclick="openLogin()">Login</button></li>
+  </ul>
+</nav>
+
+  <div class="dark-toggle" onclick="toggleDarkMode()">🌙</div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1>Upzora - Empowering Education with Technology</h1>
+    <p>Transforming learning through innovation, creativity, and advanced digital solutions.</p>
+    <button onclick="scrollToSection('programs')">Explore Programs</button>
+  </div>
+
+  <!-- Thinking Girl Animation -->
+  <div class="hero-video">
+    <div class="container">
+      <img src="2.png" alt="Thinking Girl" class="girl">
+      <div class="thought">Seminars</div>
+      <div class="thought">Internships</div>
+      <div class="thought">Industry Experts</div>
+      <div class="thought">35+ Programs</div>
+      <div class="thought">Real-time Projects</div>
+      <div class="thought">100% Placements</div>
+      <div class="thought">Guidance</div>
+      <div class="thought">Government Verified</div>
+    </div>
+  </div>
+</section>
+
+ 
+   <!-- WHY UPZORA -->
+<section id="why-upzora">
+  <iframe src="whyupzora.html" width="100%" height="2000px" style="border:none;"></iframe>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <iframe src="cc.html" width="100%" height="650px" style="border:none;"></iframe>
+</section>
+
+  
+
+
+<!-- ADVANCED PROGRAMS -->
+<section id="advanced-programs">
+  <h2>Advanced Programs</h2>
+  <div class="course-wrap">
+    <div class="course-toolbar">
+      <div class="course-search">
+        <input id="advancedSearch" type="text" placeholder="Search advanced programs...">
+      </div>
+      <div class="course-count"><span id="advancedCount">0</span> courses</div>
+    </div>
+    <div id="advancedList" class="course-grid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <p style="max-width:800px;margin:auto;text-align:center;">
+    At Upzora, we are dedicated to revolutionizing education with technology.
+    Our mission is to create engaging, accessible, and impactful learning experiences
+    for students and professionals worldwide.
+  </p>
+</section>
+
+<!-- CONTACT POPUP -->
+<div id="contactPopup" class="contact-popup">
+  <div class="contact-box">
+    <span class="close-btn" onclick="closeContact()">&times;</span>
+    <h2>CONTACT US</h2>
+    <p style="margin-bottom:1rem; font-size:0.95rem; color:white;">
+      DOUBTS? Let's Connect and Clear!
+    </p>
+
+    <div style="text-align:left; margin-bottom:1.5rem; font-size:0.9rem; line-height:1.6;">
+      <p><strong>📞 Call us:</strong> +91 6366953507 <br></p>
+      <p><strong>📧 E-mail us:</strong> support@corizo.in <br></p>
+    </div>
+
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Your phone No" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<!-- LOGIN POPUP -->
+<div class="login-popup" id="loginPopup">
+  <div class="close-btn" onclick="closeLogin()">✖</div>
+  <div class="login-box">
+    <div id="loginForm">
+      <h2>Login</h2>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <span class="toggle-link" onclick="showSignup()">New user? Signup</span>
+    </div>
+
+    <div id="signupForm" style="display:none;">
+      <h2>Signup</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <button type="submit">Signup</button>
+      </form>
+      <span class="toggle-link" onclick="showLogin()">Already have an account? Login</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#advanced-programs">Advanced Programs</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="javascript:void(0)" onclick="openContact()">Contact</a></li>
+        <li><a href="javascript:void(0)" onclick="openLogin()">Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: support@upzora.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Location: Chennai, India</p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#">🌐 Facebook</a><br>
+        <a href="#">💼 LinkedIn</a><br>
+        <a href="#">📸 Instagram</a>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:2rem;">© 2025 Upzora. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+  }
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+  }
+  function openLogin() {
+    document.getElementById("loginPopup").classList.add("active");
+    showLogin();
+  }
+  function closeLogin() {
+    document.getElementById("loginPopup").classList.remove("active");
+  }
+  function showSignup() {
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("signupForm").style.display="block";
+  }
+  function showLogin() {
+    document.getElementById("signupForm").style.display="none";
+    document.getElementById("loginForm").style.display="block";
+  }
+  // CONTACT POPUP JS
+  function openContact() { document.getElementById("contactPopup").classList.add("active"); }
+  function closeContact() { document.getElementById("contactPopup").classList.remove("active"); }
+
+  // ====== COURSES DATA ======
+  const baseCourses = [
+    'Web Development',
+    'Full Stack Development',
+    'MERN Stack Development',
+    'Amazon Web Services (AWS)',
+    'Selenium Automation Testing',
+    'JIRA',
+    'Programming in Python',
+    'Programming in C',
+    'Programming in C++',
+    'Programming in C#',
+    'Programming in R',
+    'Programming in Java',
+    'Digital Marketing',
+    'Data Structures & Algorithms',
+    'Excel',
+    'MS Office',
+    'Sales & Marketing'
+  ];
+  const advancedCourses = baseCourses.map(c => `Advanced ${c}`);
+
+  // ====== RENDER HELPERS ======
+  function renderCourses(containerId, countId, list, searchText='') {
+    const container = document.getElementById(containerId);
+    const countEl = document.getElementById(countId);
+    const filtered = list.filter(c => c.toLowerCase().includes(searchText.toLowerCase().trim()));
+    countEl.textContent = filtered.length;
+    container.innerHTML = filtered.map(c => `
+      <div class="course-card">
+        <div class="course-title">${c}</div>
+        <span class="badge">Enroll Now</span>
+      </div>
+    `).join('');
+  }
+
+  // initial render
+  renderCourses('programList', 'programCount', baseCourses);
+  renderCourses('advancedList', 'advancedCount', advancedCourses);
+
+  // search wiring
+  document.getElementById('programSearch').addEventListener('input', (e) => {
+    renderCourses('programList', 'programCount', baseCourses, e.target.value);
+  });
+  document.getElementById('advancedSearch').addEventListener('input', (e) => {
+    renderCourses('advancedList', 'advancedCount', advancedCourses, e.target.value);
+  });
+</script>
+
+</body>
+</html>
+
+
+

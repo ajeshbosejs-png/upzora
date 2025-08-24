@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upzora Courses</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* Red–Blue Gradient Background */
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #b31217, #e52d27);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      color: white;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    /* Background "UP" text */
+    body::before {
+      content: "UP";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 200px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #00c6ff, #ff6a00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: blur(2px);
+      opacity: 0.2;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, .main-container {
+      position: relative;
+      z-index: 1; /* keep content above background "UP" */
+    }
+
+    h1 {
+      text-align: center;
+      padding: 25px;
+      margin: 0;
+      font-size: 32px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .main-container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: rgba(59, 42, 104, 0.9);
+      border-radius: 15px;
+      padding: 15px;
+      height: fit-content;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #ffccff;
+      text-align: center;
+    }
+
+    .sidebar button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: #f3f0ff;
+      color: #5a2eca;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar button:hover,
+    .sidebar button.active {
+      background: linear-gradient(90deg, #5a2eca, #8a5eff);
+      color: white;
+      box-shadow: 0 4px 12px rgba(90, 46, 202, 0.5);
+    }
+
+    /* Slider */
+    .course-slider {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 15px 0;
+    }
+
+    .course-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      width: 280px;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .course-card h3 {
+      margin: 15px;
+      font-size: 20px;
+      color: #2e214f;
+    }
+
+    .course-card p {
+      margin: 0 15px 15px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .course-info {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 15px 15px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .course-link {
+      display: block;
+      text-align: center;
+      background: #f3f0ff;
+      color: #5a2eca;
+      padding: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      border-top: 1px solid #eee;
+      transition: 0.3s;
+    }
+
+    .course-link:hover {
+      background: linear-gradient(90deg, #5a2eca, #8a5eff);
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Explore Our Programs</h1>
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Select Type</h2>
+      <button class="filter-btn active" data-category="all"><i class="fa-solid fa-layer-group"></i> All</button>
+      <button class="filter-btn" data-category="development"><i class="fa-solid fa-laptop-code"></i> Development</button>
+      <button class="filter-btn" data-category="cloud"><i class="fa-solid fa-cloud"></i> Cloud & DevOps</button>
+      <button class="filter-btn" data-category="testing"><i class="fa-solid fa-vial"></i> Testing</button>
+      <button class="filter-btn" data-category="programming"><i class="fa-solid fa-code"></i> Programming</button>
+      <button class="filter-btn" data-category="database"><i class="fa-solid fa-database"></i> Databases</button>
+      <button class="filter-btn" data-category="csfundamentals"><i class="fa-solid fa-book"></i> CS Fundamentals</button>
+      <button class="filter-btn" data-category="business"><i class="fa-solid fa-briefcase"></i> Business</button>
+      <button class="filter-btn" data-category="productivity"><i class="fa-solid fa-chart-line"></i> Productivity</button>
+    </div>
+
+    <!-- Courses Slider -->
+    <div class="course-slider">
+      <div class="course-track">
+
+        <!-- 🖥️ Development -->
+        <div class="course-card" data-category="development">
+          <img src="web-dev.jpg" alt="Web Development">
+          <h3>Web Development</h3>
+          <p>Learn how to build modern and responsive websites.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 8k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="development">
+          <img src="fullstack.jpg" alt="Full Stack Development">
+          <h3>Full Stack Development</h3>
+          <p>Become a full-stack engineer with front-end & back-end skills.</p>
+          <div class="course-info"><span>📅 4 Months</span><span>👩‍🎓 10k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="development">
+          <img src="mern.jpg" alt="MERN Stack Development">
+          <h3>MERN Stack Development</h3>
+          <p>Master MongoDB, Express, React & Node.js for web apps.</p>
+          <div class="course-info"><span>📅 4 Months</span><span>👩‍🎓 7k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- ☁️ Cloud & DevOps -->
+        <div class="course-card" data-category="cloud">
+          <img src="aws.jpg" alt="AWS">
+          <h3>Amazon Web Services (AWS)</h3>
+          <p>Gain cloud computing skills with AWS certification.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 6k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 🧪 Testing & Project Management -->
+        <div class="course-card" data-category="testing">
+          <img src="selenium.jpg" alt="Selenium Testing">
+          <h3>Selenium Automation Testing</h3>
+          <p>Learn automation testing using Selenium.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="testing">
+          <img src="jira.jpg" alt="JIRA">
+          <h3>JIRA</h3>
+          <p>Master project management and bug tracking with JIRA.</p>
+          <div class="course-info"><span>📅 1 Month</span><span>👩‍🎓 4k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 👨‍💻 Programming Languages -->
+        <div class="course-card" data-category="programming">
+          <img src="python.jfif" alt="Python">
+          <h3>Programming in Python</h3>
+          <p>Learn Python for software development and data science.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 10k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="programming">
+          <img src="c.jfif" alt="C">
+          <h3>Programming in C</h3>
+          <p>Understand the fundamentals of programming in C.</p>
+          <div class="course-info"><span>📅 1 Month</span><span>👩‍🎓 3k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="programming">
+          <img src="cpp.jpg" alt="C++">
+          <h3>Programming in C++</h3>
+          <p>Master object-oriented programming with C++.</p>
+          <div class="course-info"><span>📅 1.5 Months</span><span>👩‍🎓 4k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="programming">
+          <img src="csharp.jpg" alt="C#">
+          <h3>Programming in C#</h3>
+          <p>Learn C# for Windows apps & game development.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 3.5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="programming">
+          <img src="r.jpg" alt="R">
+          <h3>Programming in R</h3>
+          <p>Learn data analysis & statistics using R.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 2.5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="programming">
+          <img src="java.jpg" alt="Java">
+          <h3>Programming in Java</h3>
+          <p>Build scalable applications with Java programming.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 7.5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 🛢️ Databases & Data Management -->
+        <div class="course-card" data-category="database">
+          <img src="sql.jpg" alt="SQL">
+          <h3>SQL</h3>
+          <p>Learn how to manage and query relational databases.</p>
+          <div class="course-info"><span>📅 1.5 Months</span><span>👩‍🎓 4k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 📚 Computer Science Fundamentals -->
+        <div class="course-card" data-category="csfundamentals">
+          <img src="dsa.jpg" alt="DSA">
+          <h3>Data Structures & Algorithms</h3>
+          <p>Master DSA to crack coding interviews.</p>
+          <div class="course-info"><span>📅 2.5 Months</span><span>👩‍🎓 12k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 📢 Business & Marketing -->
+        <div class="course-card" data-category="business">
+          <img src="dm.jpg" alt="Digital Marketing">
+          <h3>Digital Marketing</h3>
+          <p>Learn SEO, SEM, and social media strategies.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 11k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="business">
+          <img src="sales.jpg" alt="Sales & Marketing">
+          <h3>Sales & Marketing</h3>
+          <p>Learn sales strategies & marketing fundamentals.</p>
+          <div class="course-info"><span>📅 2 Months</span><span>👩‍🎓 4.5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <!-- 📊 Productivity Tools -->
+        <div class="course-card" data-category="productivity">
+          <img src="excel.jpg" alt="Excel">
+          <h3>Excel</h3>
+          <p>Learn advanced Excel functions for productivity.</p>
+          <div class="course-info"><span>📅 1.5 Months</span><span>👩‍🎓 6k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+        <div class="course-card" data-category="productivity">
+          <img src="msoffice.jpg" alt="MS Office">
+          <h3>MS Office</h3>
+          <p>Master Word, PowerPoint, and Excel for daily work.</p>
+          <div class="course-info"><span>📅 1.5 Months</span><span>👩‍🎓 5k+ Mentees</span></div>
+          <a href="#" class="course-link">Know More →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+     
+  </div>
+  
+
+ <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const track = document.querySelector(".course-track");
+    const courses = document.querySelectorAll(".course-card");
+    let offset = 0;
+
+    // Filtering
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const category = btn.getAttribute("data-category");
+
+        courses.forEach(course => {
+          if (category === "all" || course.dataset.category === category) {
+            course.style.display = "block";
+          } else {
+            course.style.display = "none";
+          }
+        });
+        offset = 0;
+        track.style.transform = `translateX(${offset}px)`;
+      });
+    });
+
+    // Auto Slider
+    setInterval(() => {
+      if (offset > -(track.scrollWidth - track.parentElement.offsetWidth)) {
+        offset -= 300;
+      } else {
+        offset = 0;
+      }
+      track.style.transform = `translateX(${offset}px)`;
+    }, 2500);
+  </script>
+</body>
+</html>
+
+
+
